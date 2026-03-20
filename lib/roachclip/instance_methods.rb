@@ -25,6 +25,8 @@ module Roachclip
         end
       end
     end
+
+    self.images_updated_at = Time.now.utc if self.respond_to?(:images_updated_at=)
   end
 
   def destroy_nil_roachclip_attachments
