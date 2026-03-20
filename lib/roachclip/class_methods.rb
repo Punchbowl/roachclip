@@ -18,7 +18,8 @@ module Roachclip
                  self.send(attachment_accessor_name).crc32
                else
                 top_doc = self.respond_to?(:_parent_document) ? self._parent_document : self
-                (Time.parse(top_doc.attributes['updated_at'].to_s) rescue Time.now).to_i
+                timestamp = top_doc.attributes['reprocessed_at'] || top_doc.attributes['updated_at']
+                (Time.parse(timestamp.to_s) rescue Time.now).to_i
                end
           collection = self.joint_collection_name || 'fs'
           extension = self.send(attachment_accessor_name).extension
